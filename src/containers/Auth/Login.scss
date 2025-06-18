@@ -1,0 +1,84 @@
+.login-background {
+    height: 100vh;
+    background: linear-gradient(135deg, #00e9b6 0%, #e6b01c 100%);
+
+    .login-container {
+        width: 400px;
+        height: 100%;
+        margin: 0 auto;
+        padding: 15px;
+        border-radius: 20px;
+        background-color: white;
+
+        .login-content {
+            padding: 15px;
+
+            .text-login {
+                text-align: center;
+                padding: 20px 0;
+                font-size: 24px;
+                font-weight: bold;
+                color: #333;
+            }
+
+            .login-input {
+                width: 100%;
+                margin: 10px 0;
+            }
+
+            .btn-login {
+                width: 100%;
+                margin: 10px 0;
+                height: 40px;
+                border-radius: 25px;
+                background-color: #00e9b6;
+                color: white;
+                font-size: 18px;
+                font-weight: bold;
+                border: none;
+                cursor: pointer;
+                transition: background-color 0.3s;
+
+                &:hover {
+                    background-color: #00b38f;
+                }
+            }
+
+            .forgot-password {
+                font-size: 12px;
+            }
+
+            .social-login{
+                display: flex;
+                justify-content: center;
+                margin-top: 10px;
+                gap: 10px;
+
+                .fa-google-plus-g{
+                    font-size: 30px;
+                    background-color: rgb(231, 66, 66);
+                    color: white;
+                    border-radius: 50%;
+                    height: 50px;
+                    width: 50px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                }
+
+                .fa-facebook-f{
+                    font-size: 25px;
+                    background-color: rgb(42, 102, 231);
+                    color: white;
+                    border-radius: 50%;
+                    height: 50px;
+                    width: 50px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                }
+            }
+        }
+    }
+
+}

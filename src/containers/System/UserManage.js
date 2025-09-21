@@ -2,10 +2,12 @@ import React, { Component } from 'react';
 import { FormattedMessage } from 'react-intl';
 import { connect } from 'react-redux';
 import './UsersManage.scss';
-import { getAllUsers, createNewUserService, deleteUserService} from '../../services/userService';
+import { getAllUsers, createNewUserService, deleteUserService, editUserService} from '../../services/userService';
 import ModalUser from './ModalUser';
+import ModalEditUser from './ModalEditUser';
 import { get } from 'lodash';
 import { emitter } from '../../utils/emitter';
+import { Modal } from 'reactstrap';
 class UserManage extends Component {
 
     constructor(props) {
@@ -13,7 +15,9 @@ class UserManage extends Component {
         this.state = {
             // Initialize any state variables if needed
             arrUsers: [],
-            isOpenModal: false
+            isOpenModal: false,
+            isOpenModalEditUser: false,
+            userEdit: {}
         };
     }
 
@@ -48,6 +52,12 @@ class UserManage extends Component {
         });
     }   
 
+    toggleUserEditModal = () => {
+        this.setState({
+            isOpenModalEditUser: !this.state.isOpenModalEditUser
+        })
+    }
+
     createNewUser = async (data) => {
         try {
             let response = await createNewUserService(data);
@@ -79,6 +89,31 @@ class UserManage extends Component {
         }
     }
 
+    handleEditUser = (user) => {
+        console.log('check edit user', user);
+        this.setState({
+            isOpenModalEditUser: true,
+            userEdit: user
+
+        })
+    }
+
+    doEditUser = async (user) => {
+        try {
+            let res = await editUserService(user);
+            if (res && res.errCode === 0) {
+                await this.getAllUsersFromReact();
+                this.setState({
+                    isOpenModalEditUser: false
+                });
+            } else {
+                alert(res.errMessage);
+            }
+        } catch (e) {
+            console.log(e);
+        }
+    }
+
     render() {
         let arrUsers = this.state.arrUsers;
         return (
@@ -88,6 +123,14 @@ class UserManage extends Component {
                     toggleUserModal={this.toggleUserModal}
                     createNewUser={this.createNewUser}
                 />
+                {this.state.isOpenModalEditUser && 
+                <ModalEditUser
+                    isOpen={this.state.isOpenModalEditUser}
+                    toggleUserModal={this.toggleUserEditModal}
+                    currentUser={this.state.userEdit}
+                    editUser={this.doEditUser}
+                />
+                    }
                 <div className="title text-center">Manage users with me</div>
                 <div className="mx-3">
                     <button className="btn btn-primary px-3"
@@ -115,7 +158,7 @@ class UserManage extends Component {
                                             <td>{user.lastName}</td>
                                             <td>{user.address}</td>
                                             <td className="action">
-                                                <button className="btn-edit"><i className="fas fa-pencil-alt"></i></button>
+                                                <button className="btn-edit"><i className="fas fa-pencil-alt" onClick={() => this.handleEditUser(user)}></i></button>
                                                 <button className="btn-delete" onClick={() => this.handleDeleteUser(user)}><i className="fas fa-trash-alt"></i></button>
                                             </td>
                                         </tr>

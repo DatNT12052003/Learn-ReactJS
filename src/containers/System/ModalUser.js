@@ -20,7 +20,6 @@ class ModalUser extends Component {
     }
 
     componentDidMount() {
-        console.log('mounting modal');
     }
 
     listenToEmitter = () => {

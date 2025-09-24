@@ -4,11 +4,18 @@ import './HomeHeader.scss';
 import logo from '../../assets/logo.svg';
 import { FormattedMessage } from 'react-intl';
 import { Form } from 'reactstrap';
+import { LANGUAGES } from '../../utils';
+import { changeLanguageApp } from '../../store/actions';
 
 class HomeHeader extends Component {
 
-    render() {
+    changeLanguage = (language) => {
+        this.props.changeLanguageAppRedux(language);
+    }
 
+    render() {
+        let language = this.props.language;
+        
         return (
             <React.Fragment>
                 <div className="home-header-container">
@@ -40,8 +47,8 @@ class HomeHeader extends Component {
                                 <i className="fas fa-question-circle"></i>
                                 <FormattedMessage id="home-header.support" />
                             </div>
-                            <div className="language-vi">VN</div>
-                            <div className="language-en">EN</div>
+                            <div className={language===LANGUAGES.VI ? "language-vi active" : "language-vi"}><span onClick = {() => this.changeLanguage(LANGUAGES.VI)}>VN</span></div>
+                            <div className={language===LANGUAGES.EN ? "language-en active" : "language-en"}><span onClick = {() => this.changeLanguage(LANGUAGES.EN)}>EN</span></div>
                         </div>
                     </div>
                 </div>
@@ -53,7 +60,7 @@ class HomeHeader extends Component {
                         </div>
                         <div className="search">
                             <i className="fas fa-search"></i>
-                            <input type="text" placeholder={<FormattedMessage id="banner.search" />} />
+                            <input type="text" placeholder="Tìm kiếm" />
                         </div>
                     </div>
                     <div className="content-down">
@@ -112,6 +119,7 @@ const mapStateToProps = state => {
 
 const mapDispatchToProps = dispatch => {
     return {
+        changeLanguageAppRedux: (language) => dispatch(changeLanguageApp(language))
     };
 };
 

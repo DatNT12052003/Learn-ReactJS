@@ -9,9 +9,7 @@ class OutstandingDoctor extends Component {
             <div className="section-share section-outstanding-doctor">
                 <div className="section-container">
                     <div className="section-header">
-                        <span className="title-section">
-                            Bác sĩ nổi bật tuần qua
-                        </span>
+                        <span className="title-section">Bác sĩ nổi bật tuần qua</span>
                         <button className="btn-section">Xem thêm</button>
                     </div>
                     <div className="section-body">
@@ -22,9 +20,7 @@ class OutstandingDoctor extends Component {
                                         <div className="bg-image section-outstanding-doctor"></div>
                                     </div>
                                     <div className="position text-center">
-                                        <div>
-                                            Giáo Sư Tiến Sĩ Hello Kanasura
-                                        </div>
+                                        <div>Giáo Sư Tiến Sĩ Hello Kanasura</div>
                                         <div>Nội Tim Mạch 1</div>
                                     </div>
                                 </div>
@@ -35,9 +31,7 @@ class OutstandingDoctor extends Component {
                                         <div className="bg-image section-outstanding-doctor"></div>
                                     </div>
                                     <div className="position text-center">
-                                        <div>
-                                            Giáo Sư Tiến Sĩ Hello Kanasura
-                                        </div>
+                                        <div>Giáo Sư Tiến Sĩ Hello Kanasura</div>
                                         <div>Nội Tim Mạch 2</div>
                                     </div>
                                 </div>
@@ -48,9 +42,7 @@ class OutstandingDoctor extends Component {
                                         <div className="bg-image section-outstanding-doctor"></div>
                                     </div>
                                     <div className="position text-center">
-                                        <div>
-                                            Giáo Sư Tiến Sĩ Hello Kanasura
-                                        </div>
+                                        <div>Giáo Sư Tiến Sĩ Hello Kanasura</div>
                                         <div>Nội Tim Mạch 3</div>
                                     </div>
                                 </div>
@@ -61,9 +53,7 @@ class OutstandingDoctor extends Component {
                                         <div className="bg-image section-outstanding-doctor"></div>
                                     </div>
                                     <div className="position text-center">
-                                        <div>
-                                            Giáo Sư Tiến Sĩ Hello Kanasura
-                                        </div>
+                                        <div>Giáo Sư Tiến Sĩ Hello Kanasura</div>
                                         <div>Nội Tim Mạch 4</div>
                                     </div>
                                 </div>
@@ -74,9 +64,7 @@ class OutstandingDoctor extends Component {
                                         <div className="bg-image section-outstanding-doctor"></div>
                                     </div>
                                     <div className="position text-center">
-                                        <div>
-                                            Giáo Sư Tiến Sĩ Hello Kanasura
-                                        </div>
+                                        <div>Giáo Sư Tiến Sĩ Hello Kanasura</div>
                                         <div>Nội Tim Mạch 5</div>
                                     </div>
                                 </div>
@@ -87,9 +75,7 @@ class OutstandingDoctor extends Component {
                                         <div className="bg-image section-outstanding-doctor"></div>
                                     </div>
                                     <div className="position text-center">
-                                        <div>
-                                            Giáo Sư Tiến Sĩ Hello Kanasura
-                                        </div>
+                                        <div>Giáo Sư Tiến Sĩ Hello Kanasura</div>
                                         <div>Nội Tim Mạch 6</div>
                                     </div>
                                 </div>

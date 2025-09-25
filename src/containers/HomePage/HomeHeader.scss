@@ -13,7 +13,7 @@
             width: 20%;
             display: flex;
             align-items: center;
-            .header-logo{
+            .header-logo {
                 width: 70%;
                 height: 100%;
                 cursor: pointer;
@@ -54,43 +54,41 @@
                 cursor: pointer;
                 align-items: center;
 
-                i{
+                i {
                     margin-right: 5px;
                     font-size: 15px;
                 }
             }
 
-            .language-vi{
+            .language-vi {
                 margin: 0 10px;
                 font-size: 15px;
                 cursor: pointer;
                 opacity: 0.25;
 
-                &.active{
+                &.active {
                     opacity: 1;
-                    color: red
+                    color: red;
                 }
 
-                &:hover{
+                &:hover {
                     opacity: 0.8;
-                    color: red
+                    color: red;
                 }
-
-
             }
 
-            .language-en{
+            .language-en {
                 margin: 0 10px;
                 font-size: 15px;
                 cursor: pointer;
                 opacity: 0.25;
 
-                &.active{
+                &.active {
                     opacity: 1;
-                    color: blue
+                    color: blue;
                 }
 
-                &:hover{
+                &:hover {
                     opacity: 0.8;
                     color: blue;
                 }
@@ -100,7 +98,7 @@
 }
 
 .home-header-banner {
-    background-image: url('../../assets/header-background.jpg');
+    background-image: url("../../assets/header-background.jpg");
     height: 680px;
     background-repeat: no-repeat;
     background-size: cover;
@@ -108,10 +106,13 @@
     display: flex;
     flex-direction: column;
 
-    .content-up{
+    .content-up {
         height: 65%;
-        background-image: linear-gradient(rgba(0,0,0,0.25), rgba(255,255,255,0.1));
-        .title1{
+        background-image: linear-gradient(
+            rgba(0, 0, 0, 0.25),
+            rgba(255, 255, 255, 0.1)
+        );
+        .title1 {
             text-align: center;
             font-size: 30px;
             text-shadow: 1px 1px 1px #333;
@@ -120,7 +121,7 @@
             margin-top: 120px;
         }
 
-        .title2{
+        .title2 {
             text-align: center;
             font-size: 30px;
             text-shadow: 1px 1px 1px #333;
@@ -128,7 +129,7 @@
             margin-bottom: 15px;
         }
 
-        .search{
+        .search {
             width: fit-content;
             display: flex;
             justify-content: center;
@@ -137,10 +138,10 @@
             padding: 10px;
             border-radius: 25px;
             background-color: #f7d800;
-            i{
+            i {
                 margin: 0 5px;
             }
-            input{
+            input {
                 height: 30px;
                 width: 360px;
                 background: transparent;
@@ -150,7 +151,7 @@
         }
     }
 
-    .content-down{
+    .content-down {
         height: 35%;
 
         display: flex;
@@ -158,17 +159,20 @@
         justify-content: center;
         padding-bottom: 10px;
 
-        background-image: linear-gradient(rgba(255,255,255,0.1), rgba(255,255,255,0.9), rgba(255,255,255,1));
-        .options{
-
+        background-image: linear-gradient(
+            rgba(255, 255, 255, 0.1),
+            rgba(255, 255, 255, 0.9),
+            rgba(255, 255, 255, 1)
+        );
+        .options {
             text-align: center;
             display: flex;
             justify-content: center;
             gap: 50px;
 
-            .option-child{
+            .option-child {
                 width: 125px;
-                .icon-child{
+                .icon-child {
                     background: white;
                     width: 40px;
                     height: 40px;
@@ -177,18 +181,18 @@
                     text-align: center;
                     margin: 0 auto;
 
-                    i{
+                    i {
                         font-size: 20px;
                         color: #49bce2;
                     }
                 }
-                .text-child{
+                .text-child {
                     text-align: center;
                     margin-top: 5px;
                     color: black;
                     font-weight: 600;
 
-                    &:hover{
+                    &:hover {
                         color: #49bce2;
                         cursor: pointer;
                     }
@@ -196,8 +200,4 @@
             }
         }
     }
-
-
-
-
 }

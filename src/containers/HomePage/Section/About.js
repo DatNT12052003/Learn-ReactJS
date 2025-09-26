@@ -14,10 +14,10 @@ class About extends Component {
                             height="400px"
                             src="https://www.youtube.com/embed/09UOGWk1e4g?list=RD09UOGWk1e4g"
                             title="[Vietsub] BỐN BỂ ƯỚC THỀ || OST TÂN THỦY HỬ - TNK"
-                            frameborder="0"
+                            frameBorder="0"
                             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                            referrerpolicy="strict-origin-when-cross-origin"
-                            allowfullscreen
+                            referrerPolicy="strict-origin-when-cross-origin"
+                            allowFullScreen
                         ></iframe>
                     </div>
                     <div className="content-right">

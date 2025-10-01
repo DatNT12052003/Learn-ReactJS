@@ -1,7 +1,7 @@
-import axios from '../axios';
+import axios from "../axios";
 
 const handleLoginApi = (email, password) => {
-    return axios.post('/api/login', { email, password });
+    return axios.post("/api/login", { email, password });
 };
 
 // const handleLoginApi = (userEmail, userPassword) => {
@@ -9,25 +9,23 @@ const handleLoginApi = (email, password) => {
 // };
 
 const getAllUsers = (inputId) => {
-    return axios.get('/api/get-all-users', { params: { id: inputId } });
-}
+    return axios.get("/api/get-all-users", { params: { id: inputId } });
+};
 
 const createNewUserService = (data) => {
-    return axios.post('/api/create-new-user', data);
-}
+    return axios.post("/api/create-new-user", data);
+};
 
 const deleteUserService = (userId) => {
-    return axios.delete('/api/delete-user', { data: { id: userId } });
-}
+    return axios.delete("/api/delete-user", { data: { id: userId } });
+};
 
 const editUserService = (inputData) => {
-    return axios.put('/api/edit-user', inputData);
-}
+    return axios.put("/api/edit-user", inputData);
+};
 
-export {
-    handleLoginApi,
-    getAllUsers,
-    createNewUserService,
-    deleteUserService,
-    editUserService
-}
+const getAllCodeService = (inputType) => {
+    return axios.get(`/api/allcode?type=${inputType}`);
+};
+
+export { handleLoginApi, getAllUsers, createNewUserService, deleteUserService, editUserService, getAllCodeService };

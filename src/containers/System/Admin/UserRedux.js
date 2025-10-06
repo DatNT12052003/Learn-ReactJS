@@ -4,17 +4,27 @@ import { connect } from "react-redux";
 import { getAllCodeService } from "../../../services/userService";
 import { LANGUAGES } from "../../../utils";
 import * as actions from "../../../store/actions";
+import "./UserRedux.scss";
+import Lightbox from "react-image-lightbox";
+import "react-image-lightbox/style.css";
+
 class UserRedux extends Component {
     constructor(props) {
         super(props);
         this.state = {
             genderArr: [],
+            positionArr: [],
+            roleArr: [],
+            previewImageURL: "",
+            isOpen: false,
         };
     }
 
     async componentDidMount() {
         this.props.getGenderStart();
-        // this.props.dispatch(actions.getGenderStart());
+        // this.props.dispatch(actions.fetchGenderStart());
+        this.props.getPositionStart();
+        this.props.getRoleStart();
         // try {
         //     let res = await getAllCodeService("gender");
         //     if (res && res.errCode === 0) {
@@ -33,16 +43,49 @@ class UserRedux extends Component {
                 genderArr: this.props.genderRedux,
             });
         }
+        if (prevProps.positionRedux !== this.props.positionRedux) {
+            this.setState({
+                positionArr: this.props.positionRedux,
+            });
+        }
+        if (prevProps.roleRedux !== this.props.roleRedux) {
+            this.setState({
+                roleArr: this.props.roleRedux,
+            });
+        }
     }
 
+    handleOnchangeImage = (event) => {
+        let data = event.target.files;
+        let file = data[0];
+        if (file) {
+            let objectUrl = URL.createObjectURL(file);
+            this.setState({
+                previewImageURL: objectUrl,
+            });
+        }
+    };
+    openPreviewImage = () => {
+        if (!this.state.previewImageURL) {
+            return;
+        }
+        this.setState({
+            isOpen: true,
+        });
+    };
+
     render() {
-        console.log("check state: ", this.state);
         let genders = this.state.genderArr;
+        let positions = this.state.positionArr;
+        let roles = this.state.roleArr;
         let language = this.props.language;
+        let isGetGenders = this.props.isLoadingGender;
+
         console.log("check genders from redux", this.props.genderRedux);
         return (
             <div className="user-redux-container">
                 <div className="title">Learn React-Redux With Kanasura</div>
+                <div>{isGetGenders === true ? "Loading genders" : ""}</div>
                 <div className="user-redux-body">
                     <div className="container">
                         <div className="row">
@@ -103,8 +146,11 @@ class UserRedux extends Component {
                                     <FormattedMessage id="manage-user.position"></FormattedMessage>
                                 </label>
                                 <select className="form-control">
-                                    <option selected>Choose...</option>
-                                    <option>...</option>
+                                    {positions &&
+                                        positions.length > 0 &&
+                                        positions.map((item, index) => {
+                                            return <option key={index}>{language === LANGUAGES.VI ? item.valueVi : item.valueEn}</option>;
+                                        })}
                                 </select>
                             </div>
 
@@ -113,8 +159,11 @@ class UserRedux extends Component {
                                     <FormattedMessage id="manage-user.role"></FormattedMessage>
                                 </label>
                                 <select className="form-control">
-                                    <option selected>Choose...</option>
-                                    <option>...</option>
+                                    {roles &&
+                                        roles.length > 0 &&
+                                        roles.map((item, index) => {
+                                            return <option key={index}>{language === LANGUAGES.VI ? item.valueVi : item.valueEn}</option>;
+                                        })}
                                 </select>
                             </div>
 
@@ -122,7 +171,17 @@ class UserRedux extends Component {
                                 <label>
                                     <FormattedMessage id="manage-user.image"></FormattedMessage>
                                 </label>
-                                <input type="text" className="form-control" />
+                                <div className="preview-img-container">
+                                    <input id="previewImg" type="file" hidden onChange={(event) => this.handleOnchangeImage(event)} />
+                                    <label htmlFor="previewImg" className="label-upload">
+                                        Tải ảnh <i className="fas fa-upload"></i>
+                                    </label>
+                                    <div
+                                        className="preview-image"
+                                        style={{ backgroundImage: `url(${this.state.previewImageURL})` }}
+                                        onClick={() => this.openPreviewImage()}
+                                    ></div>
+                                </div>
                             </div>
                             <div className="col-12 mt-3">
                                 <div className="btn btn-primary">
@@ -132,6 +191,9 @@ class UserRedux extends Component {
                         </div>
                     </div>
                 </div>
+                {this.state.isOpen === true && (
+                    <Lightbox mainSrc={this.state.previewImageURL} onCloseRequest={() => this.setState({ isOpen: false })} />
+                )}
             </div>
         );
     }
@@ -141,12 +203,17 @@ const mapStateToProps = (state) => {
     return {
         language: state.app.language,
         genderRedux: state.admin.genders,
+        isLoadingGender: state.admin.isLoadingGender,
+        positionRedux: state.admin.positions,
+        roleRedux: state.admin.roles,
     };
 };
 
 const mapDispatchToProps = (dispatch) => {
     return {
         getGenderStart: () => dispatch(actions.fetchGenderStart()),
+        getPositionStart: () => dispatch(actions.fetchPositionStart()),
+        getRoleStart: () => dispatch(actions.fetchRoleStart()),
         // processLogout: () => dispatch(actions.processLogout()),
         // changeLanguageAppRedux: (language) => dispatch(actions.changeLanguageApp(language)),
     };

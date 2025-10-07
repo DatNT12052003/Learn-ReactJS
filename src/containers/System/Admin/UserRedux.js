@@ -7,6 +7,7 @@ import * as actions from "../../../store/actions";
 import "./UserRedux.scss";
 import Lightbox from "react-image-lightbox";
 import "react-image-lightbox/style.css";
+import TableManageUser from "./TableManageUser";
 
 class UserRedux extends Component {
     constructor(props) {
@@ -70,6 +71,20 @@ class UserRedux extends Component {
                 role: arrRoles && arrRoles.length > 0 ? arrRoles[0].key : "",
             });
         }
+        if (prevProps.listUsers !== this.props.listUsers) {
+            this.setState({
+                email: "",
+                password: "",
+                firstName: "",
+                lastName: "",
+                address: "",
+                phoneNumber: "",
+                gender: "",
+                role: "",
+                position: "",
+                avatar: "",
+            });
+        }
     }
 
     handleOnchangeImage = (event) => {
@@ -109,6 +124,7 @@ class UserRedux extends Component {
             roleId: this.state.role,
             positionId: this.state.position,
         });
+        this.props.fetchUsersRedux();
     };
 
     onChangeInput = (event, id) => {
@@ -312,6 +328,9 @@ class UserRedux extends Component {
                                     <FormattedMessage id="manage-user.save"></FormattedMessage>
                                 </div>
                             </div>
+                            <div className="col-12">
+                                <TableManageUser />
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -330,6 +349,7 @@ const mapStateToProps = (state) => {
         isLoadingGender: state.admin.isLoadingGender,
         positionRedux: state.admin.positions,
         roleRedux: state.admin.roles,
+        listUsers: state.admin.users,
     };
 };
 
@@ -339,6 +359,7 @@ const mapDispatchToProps = (dispatch) => {
         getPositionStart: () => dispatch(actions.fetchPositionStart()),
         getRoleStart: () => dispatch(actions.fetchRoleStart()),
         createNewUser: (data) => dispatch(actions.createNewUser(data)),
+        fetchUsersRedux: () => dispatch(actions.fetchAllUsersStart()),
         // processLogout: () => dispatch(actions.processLogout()),
         // changeLanguageAppRedux: (language) => dispatch(actions.changeLanguageApp(language)),
     };

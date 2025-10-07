@@ -27,6 +27,10 @@ class TableManageUser extends Component {
         this.props.deleteAUserRedux(user.id);
     };
 
+    handleEditUser = (user) => {
+        this.props.handleEditUserFromParentKey(user);
+    };
+
     render() {
         let arrUsers = this.state.userRedux;
         return (
@@ -50,7 +54,7 @@ class TableManageUser extends Component {
                                     <td>{item.lastName}</td>
                                     <td>{item.address}</td>
                                     <td className="action">
-                                        <button className="btn-edit">
+                                        <button className="btn-edit" onClick={() => this.handleEditUser(item)}>
                                             <i className="fas fa-pencil-alt"></i>
                                         </button>
                                         <button className="btn-delete" onClick={() => this.handleDeleteUser(item)}>

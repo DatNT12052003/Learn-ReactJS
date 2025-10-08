@@ -27,7 +27,6 @@ class OutstandingDoctor extends Component {
 
     render() {
         let arrDoctors = this.state.arrDoctors;
-        arrDoctors = arrDoctors.concat(arrDoctors).concat(arrDoctors);
         let { language } = this.props;
         return (
             <div className="section-share section-outstanding-doctor">

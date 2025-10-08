@@ -201,7 +201,7 @@ export const editUserFailed = () => ({
 export const fetchTopDoctor = () => {
     return async (dispatch, getState) => {
         try {
-            let res = await getTopDoctorHomeService(3);
+            let res = await getTopDoctorHomeService(10);
             console.log("kanasura check dataDoctor: ", res);
             if (res && res.errCode === 0) {
                 dispatch({

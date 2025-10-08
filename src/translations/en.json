@@ -51,5 +51,9 @@
         "image": "Avatar",
         "save": "Save user",
         "edit": "Save changes"
+    },
+    "homepage": {
+        "outstanding-doctor": "Last week's featured doctor",
+        "more-info": "MORE INFO"
     }
 }

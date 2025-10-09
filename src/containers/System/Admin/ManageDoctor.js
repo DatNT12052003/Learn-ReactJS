@@ -2,18 +2,13 @@ import React, { Component } from "react";
 import { FormattedMessage } from "react-intl";
 import { connect } from "react-redux";
 import * as actions from "../../../store/actions";
+import { LANGUAGES } from "../../../utils";
 import "./ManageDoctor.scss";
 
 import MarkdownIt from "markdown-it";
 import MdEditor from "react-markdown-editor-lite";
 import "react-markdown-editor-lite/lib/index.css";
 import Select from "react-select";
-
-const options = [
-    { value: "chocolate", label: "Chocolate" },
-    { value: "strawberry", label: "Strawberry" },
-    { value: "vanilla", label: "Vanilla" },
-];
 
 // Initialize a markdown parser
 const mdParser = new MarkdownIt(/* Markdown-it options */);
@@ -28,12 +23,28 @@ class TableManageUser extends Component {
             contentHTML: "",
             selectedDoctor: "",
             description: "",
+            listDoctors: [],
         };
     }
 
-    componentDidMount() {}
+    componentDidMount() {
+        this.props.getAllDoctors();
+    }
 
-    componentDidUpdate(prevProps, prevState, snapshot) {}
+    componentDidUpdate(prevProps, prevState, snapshot) {
+        if (prevProps.allDoctors !== this.props.allDoctors) {
+            let dataSelect = this.buildDataInputSelect(this.props.allDoctors);
+            this.setState({
+                listDoctors: dataSelect,
+            });
+        }
+        if (prevProps.language !== this.props.language) {
+            let dataSelect = this.buildDataInputSelect(this.props.allDoctors);
+            this.setState({
+                listDoctors: dataSelect,
+            });
+        }
+    }
 
     handleEditorChange = ({ html, text }) => {
         this.setState({
@@ -48,6 +59,12 @@ class TableManageUser extends Component {
     };
 
     handleSaveContentMarkdown = () => {
+        this.props.saveDetailDoctor({
+            contentHTML: this.state.contentHTML,
+            contentMarkdown: this.state.contentMarkdown,
+            description: this.state.description,
+            doctorId: this.state.selectedDoctor.value,
+        });
         console.log("check kanasura doctor description:", this.state);
     };
 
@@ -57,14 +74,32 @@ class TableManageUser extends Component {
         });
     };
 
+    buildDataInputSelect = (inputData) => {
+        let result = [];
+        let { language } = this.props;
+        if (inputData && inputData.length > 0) {
+            inputData.map((item, index) => {
+                let object = {};
+                let labelVi = `${item.lastName} ${item.firstName}`;
+                let labelEn = `${item.firstName} ${item.lastName}`;
+                object.label = language === LANGUAGES.VI ? labelVi : labelEn;
+                object.value = item.id;
+                result.push(object);
+            });
+        }
+        return result;
+    };
+
     render() {
+        let testArr = this.state.listDoctors;
+        console.log("check == ", testArr);
         return (
             <div className="manage-doctor-container">
                 <div className="manage-doctor-title">Tạo thêm thông tin Bác sĩ</div>
                 <div className="more-info">
                     <div className="content-left">
                         <label>Chọn bác sĩ</label>
-                        <Select value={this.state.selectedDoctor} onChange={this.handleChange} options={options} />
+                        <Select value={this.state.selectedDoctor} onChange={this.handleChange} options={this.state.listDoctors} />
                     </div>
                     <div className="content-right">
                         <label>Thông tin giới thiệu</label>
@@ -94,14 +129,15 @@ class TableManageUser extends Component {
 
 const mapStateToProps = (state) => {
     return {
-        listUsers: state.admin.users,
+        allDoctors: state.admin.allDoctors,
+        language: state.app.language,
     };
 };
 
 const mapDispatchToProps = (dispatch) => {
     return {
-        fetchUsersRedux: () => dispatch(actions.fetchAllUsersStart()),
-        deleteAUserRedux: (id) => dispatch(actions.deleteAUser(id)),
+        getAllDoctors: () => dispatch(actions.fetchAllDoctors()),
+        saveDetailDoctor: (data) => dispatch(actions.saveDetailDoctor(data)),
     };
 };
 

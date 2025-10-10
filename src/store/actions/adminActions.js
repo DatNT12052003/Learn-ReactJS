@@ -263,3 +263,22 @@ export const saveDetailDoctor = (data) => {
         }
     };
 };
+
+export const fetchAllScheduleTime = () => {
+    return async (dispatch, getState) => {
+        try {
+            let res = await getAllCodeService("TIME");
+            if (res && res.errCode === 0) {
+                dispatch({
+                    type: actionTypes.FETCH_SCHEDULE_TIME_SUCCESS,
+                    dataTime: res.data,
+                });
+            }
+        } catch (e) {
+            console.log(e);
+            dispatch({
+                type: actionTypes.FETCH_SCHEDULE_TIME_FAILED,
+            });
+        }
+    };
+};

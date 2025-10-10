@@ -60,7 +60,6 @@ class TableManageUser extends Component {
         let res = await getDetailInfoDoctor(selectedDoctor.value);
         if (res && res.errCode === 0 && res.data && res.data.Markdown) {
             let markdown = res.data.Markdown;
-            console.log(markdown);
             this.setState({
                 contentMarkdown: markdown.contentMarkdown,
                 description: markdown.description,
@@ -111,7 +110,7 @@ class TableManageUser extends Component {
     render() {
         let { hasOldData } = this.state;
         let testArr = this.state.listDoctors;
-        console.log("check == ", testArr);
+        console.log("check == ", this.state.selectedDoctor);
         return (
             <div className="manage-doctor-container">
                 <div className="manage-doctor-title">Tạo thêm thông tin Bác sĩ</div>

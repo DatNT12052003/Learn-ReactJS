@@ -6,10 +6,17 @@ import { FormattedMessage } from "react-intl";
 import { Form } from "reactstrap";
 import { LANGUAGES } from "../../utils";
 import { changeLanguageApp } from "../../store/actions";
+import { withRouter } from "react-router";
 
 class HomeHeader extends Component {
     changeLanguage = (language) => {
         this.props.changeLanguageAppRedux(language);
+    };
+
+    returnToHome = () => {
+        if (this.props.history) {
+            this.props.history.push(`/home`);
+        }
     };
 
     render() {
@@ -20,7 +27,7 @@ class HomeHeader extends Component {
                     <div className="home-header-content">
                         <div className="left-content">
                             <i className="fas fa-bars"></i>
-                            <img className="header-logo" src={logo} alt="Logo" />
+                            <img className="header-logo" src={logo} alt="Logo" onClick={() => this.returnToHome()} />
                         </div>
                         <div className="center-content">
                             <div className="child-content">
@@ -165,4 +172,4 @@ const mapDispatchToProps = (dispatch) => {
     };
 };
 
-export default connect(mapStateToProps, mapDispatchToProps)(HomeHeader);
+export default withRouter(connect(mapStateToProps, mapDispatchToProps)(HomeHeader));

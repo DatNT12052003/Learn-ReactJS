@@ -20,6 +20,19 @@
             opacity: 0.8;
         }
     }
+    .create-content-doctor {
+        margin-top: 20px;
+        margin-bottom: 30px;
+        border-radius: 5px;
+        outline: none;
+        border: none;
+        background-color: rgb(25, 165, 229);
+        cursor: pointer;
+
+        &:hover {
+            opacity: 0.8;
+        }
+    }
     .more-info {
         display: flex;
         gap: 15px;

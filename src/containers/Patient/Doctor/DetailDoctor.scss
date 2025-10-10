@@ -1,9 +1,8 @@
 .doctor-detail-container {
     height: 500px;
-    margin: 0 100px;
-    border: 1px solid red;
     .intro-doctor {
         display: flex;
+        padding: 10px 50px;
         .content-left {
             width: 20%;
             border: 1px solid #666464;
@@ -12,10 +11,10 @@
             height: 150px;
             border-radius: 50%;
             margin: 10px 20px;
+            background-size: contain;
         }
         .content-right {
             width: 80%;
-            border: 1px solid blue;
             display: flex;
             flex-direction: column;
             padding-left: 10px;
@@ -28,5 +27,15 @@
                 padding-top: 10px;
             }
         }
+    }
+
+    .detail-info-doctor {
+        margin: 0px 10px;
+        padding: 10px 100px;
+        border: 1px solid rgb(216, 216, 216);
+        background-color: #f9f9f9f9;
+    }
+    .comment-doctor {
+        height: 30px;
     }
 }

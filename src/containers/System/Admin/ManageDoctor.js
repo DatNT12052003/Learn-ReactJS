@@ -2,7 +2,8 @@ import React, { Component } from "react";
 import { FormattedMessage } from "react-intl";
 import { connect } from "react-redux";
 import * as actions from "../../../store/actions";
-import { LANGUAGES } from "../../../utils";
+import { CRUD_ACTIONS, LANGUAGES } from "../../../utils";
+import { getDetailInfoDoctor } from "../../../services/userService";
 import "./ManageDoctor.scss";
 
 import MarkdownIt from "markdown-it";
@@ -24,6 +25,7 @@ class TableManageUser extends Component {
             selectedDoctor: "",
             description: "",
             listDoctors: [],
+            hasOldData: false,
         };
     }
 
@@ -53,19 +55,35 @@ class TableManageUser extends Component {
         });
     };
 
-    handleChange = (selectedDoctor) => {
+    handleChangeSelect = async (selectedDoctor) => {
         this.setState({ selectedDoctor });
-        console.log("kanasura check: ", selectedDoctor);
+        let res = await getDetailInfoDoctor(selectedDoctor.value);
+        if (res && res.errCode === 0 && res.data && res.data.Markdown) {
+            let markdown = res.data.Markdown;
+            console.log(markdown);
+            this.setState({
+                contentMarkdown: markdown.contentMarkdown,
+                description: markdown.description,
+                hasOldData: true,
+            });
+        } else {
+            this.setState({
+                contentMarkdown: "",
+                description: "",
+                hasOldData: false,
+            });
+        }
     };
 
     handleSaveContentMarkdown = () => {
+        let { hasOldData } = this.state;
         this.props.saveDetailDoctor({
             contentHTML: this.state.contentHTML,
             contentMarkdown: this.state.contentMarkdown,
             description: this.state.description,
             doctorId: this.state.selectedDoctor.value,
+            action: hasOldData === true ? CRUD_ACTIONS.EDIT : CRUD_ACTIONS.CREATE,
         });
-        console.log("check kanasura doctor description:", this.state);
     };
 
     handleOnChangeDescription = (event) => {
@@ -91,6 +109,7 @@ class TableManageUser extends Component {
     };
 
     render() {
+        let { hasOldData } = this.state;
         let testArr = this.state.listDoctors;
         console.log("check == ", testArr);
         return (
@@ -99,7 +118,11 @@ class TableManageUser extends Component {
                 <div className="more-info">
                     <div className="content-left">
                         <label>Chọn bác sĩ</label>
-                        <Select value={this.state.selectedDoctor} onChange={this.handleChange} options={this.state.listDoctors} />
+                        <Select
+                            value={this.state.selectedDoctor}
+                            onChange={this.handleChangeSelect}
+                            options={this.state.listDoctors}
+                        />
                     </div>
                     <div className="content-right">
                         <label>Thông tin giới thiệu</label>
@@ -113,14 +136,19 @@ class TableManageUser extends Component {
                 </div>
 
                 <div className="manage-doctor-editor"></div>
-                <MdEditor style={{ height: "500px" }} renderHTML={(text) => mdParser.render(text)} onChange={this.handleEditorChange} />
+                <MdEditor
+                    style={{ height: "500px" }}
+                    renderHTML={(text) => mdParser.render(text)}
+                    onChange={this.handleEditorChange}
+                    value={this.state.contentMarkdown}
+                />
                 <button
                     onClick={() => {
                         this.handleSaveContentMarkdown();
                     }}
-                    className="save-content-doctor"
+                    className={hasOldData === true ? "save-content-doctor" : "create-content-doctor"}
                 >
-                    Lưu thông tin
+                    {hasOldData === true ? "Lưu thông tin" : "Tạo mới thông tin"}
                 </button>
             </div>
         );

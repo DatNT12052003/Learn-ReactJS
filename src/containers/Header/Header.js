@@ -3,28 +3,57 @@ import { connect } from "react-redux";
 
 import * as actions from "../../store/actions";
 import Navigator from "../../components/Navigator";
-import { adminMenu } from "./menuApp";
+import { adminMenu, doctorMenu } from "./menuApp";
 import "./Header.scss";
-import { LANGUAGES } from "../../utils";
+import { LANGUAGES, USER_ROLE } from "../../utils";
 import { FormattedMessage } from "react-intl";
+import _ from "lodash";
 
 class Header extends Component {
+    constructor(props) {
+        super(props);
+        this.state = {
+            menuApp: [],
+        };
+    }
     handleChangeLanguage = (language) => {
         this.props.changeLanguageAppRedux(language);
     };
+
+    componentDidMount() {
+        console.log("kanasura userInfo: ", this.props.userInfo);
+        let { userInfo } = this.props;
+        let menu = [];
+        if (userInfo && !_.isEmpty(userInfo)) {
+            let role = userInfo.roleId;
+            console.log("check role:", role);
+            if (role === USER_ROLE.ADMIN) {
+                menu = adminMenu;
+            }
+            if (role === USER_ROLE.DOCTOR) {
+                menu = doctorMenu;
+            }
+        }
+        this.setState({
+            menuApp: menu,
+        });
+    }
+
     render() {
         const { processLogout, language, userInfo } = this.props;
-        console.log("check userInfor", userInfo);
         return (
             <div className="header-container">
                 {/* thanh navigator */}
                 <div className="header-tabs-container">
-                    <Navigator menus={adminMenu} />
+                    <Navigator menus={this.state.menuApp} />
                 </div>
                 <div className="languages">
                     <span className="welcome">
                         <FormattedMessage id="home-header.welcome" />,{" "}
-                        {userInfo && userInfo.firstName && userInfo.lastName ? userInfo.firstName + " " + userInfo.lastName : ""} !
+                        {userInfo && userInfo.firstName && userInfo.lastName
+                            ? userInfo.firstName + " " + userInfo.lastName
+                            : ""}{" "}
+                        !
                     </span>
                     <span
                         className={language === LANGUAGES.VI ? "language-vi active" : "language-vi"}

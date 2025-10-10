@@ -10,7 +10,8 @@ export const adminMenu = [
             //     { name: "menu.system.system-administrator.user-manage", link: "/system/user-manage" },
             //     { name: "menu.system.system-administrator.user-redux", link: "/system/user-redux" },
             // ],
-            { name: "menu.admin.manage-admin", link: "/system/user-admin" },
+            // { name: "menu.admin.manage-admin", link: "/system/user-admin" },
+            { name: "menu.doctor.manage-schedule", link: "/doctor/manage-schedule" },
         ],
     },
     {
@@ -27,5 +28,18 @@ export const adminMenu = [
         //Quản lý cẩm nang
         name: "menu.admin.handbook",
         menus: [{ name: "menu.admin.manage-handbook", link: "/system/manage-handbook" }],
+    },
+];
+
+export const doctorMenu = [
+    {
+        name: "menu.admin.manage-user",
+        menus: [
+            //Quản lý kế hoạch khám bệnh của bác sĩ
+            {
+                name: "menu.doctor.manage-schedule",
+                link: "/doctor/manage-schedule",
+            },
+        ],
     },
 ];

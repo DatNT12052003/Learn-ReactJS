@@ -2,11 +2,13 @@ import React, { Component } from "react";
 import { connect } from "react-redux";
 import "./ManageSchedule.scss";
 import { FormattedMessage } from "react-intl";
-import { LANGUAGES } from "../../../utils";
+import { LANGUAGES, dateFormat } from "../../../utils";
 import Select from "react-select";
 import * as actions from "../../../store/actions";
 import DatePicker from "../../../components/Input/DatePicker";
 import moment from "moment";
+import { toast } from "react-toastify";
+import _ from "lodash";
 
 class ManageSchedule extends Component {
     constructor(props) {
@@ -32,8 +34,16 @@ class ManageSchedule extends Component {
             });
         }
         if (prevProps.allScheduleTime !== this.props.allScheduleTime) {
+            let data = this.props.allScheduleTime;
+            if (data && data.length > 0) {
+                // data.map((item) => {
+                //     item.isSelected = false;
+                //     return item;
+                // });
+                data = data.map((item) => ({ ...item, isSelected: false }));
+            }
             this.setState({
-                rangeTime: this.props.allScheduleTime,
+                rangeTime: data,
             });
         }
 
@@ -71,9 +81,59 @@ class ManageSchedule extends Component {
         });
     };
 
+    handleClickButtonTime = (time) => {
+        console.log("kanasura check time click: ", time);
+        let { rangeTime } = this.state;
+        if (rangeTime && rangeTime.length > 0) {
+            // rangeTime = rangeTime.map((item) =>
+            //     item.id === time.id && item.isSelected === false ? (item.isSelected = true) : (item.isSelected = false)
+            // );
+            rangeTime.map((item) => {
+                if (item.id === time.id) item.isSelected = !item.isSelected;
+                return item;
+            });
+        }
+        this.setState({
+            rangeTime: rangeTime,
+        });
+    };
+
+    handleSaveSchedule = () => {
+        let { rangeTime, selectedDoctor, currentDate } = this.state;
+        let formattedDate = moment(currentDate).format(dateFormat.SEND_TO_SERVER);
+        let result = [];
+
+        if (!currentDate) {
+            toast.error("Invalid Selected Doctor!");
+            return;
+        }
+        if (selectedDoctor && _.isEmpty(selectedDoctor)) {
+            toast.error("Invalid Date!");
+            return;
+        }
+
+        if (rangeTime && rangeTime.length > 0) {
+            let selectedTime = rangeTime.filter((item) => item.isSelected === true);
+            if (selectedTime && selectedTime.length > 0) {
+                selectedTime.map((schedule) => {
+                    let object = {};
+                    object.doctorId = selectedDoctor.value;
+                    object.date = formattedDate;
+                    object.time = schedule.keyMap;
+                    result.push(object);
+                });
+            } else {
+                toast.error("Invalid Selected Time!");
+                return;
+            }
+        }
+        console.log("kanasura check result: ", result);
+    };
+
     render() {
         let { rangeTime } = this.state;
         let { language } = this.props;
+        console.log("kanasura check: ", rangeTime);
         return (
             <div className="manage-schedule-container">
                 <div className="m-s-title">
@@ -107,14 +167,22 @@ class ManageSchedule extends Component {
                                 rangeTime.length > 0 &&
                                 rangeTime.map((item, index) => {
                                     return (
-                                        <button className="btn btn-schedule" key={index}>
+                                        <button
+                                            className={
+                                                item.isSelected === false
+                                                    ? "btn btn-schedule"
+                                                    : "btn btn-schedule active"
+                                            }
+                                            key={index}
+                                            onClick={() => this.handleClickButtonTime(item)}
+                                        >
                                             {language === LANGUAGES.VI ? item.valueVi : item.valueEn}
                                         </button>
                                     );
                                 })}
                         </div>
                         <div className="col-12">
-                            <button className="btn-primary btn-save-schedule">
+                            <button className="btn-primary btn-save-schedule" onClick={() => this.handleSaveSchedule()}>
                                 <FormattedMessage id="manage-schedule.save-schedule" />
                             </button>
                         </div>

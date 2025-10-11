@@ -29,6 +29,20 @@
         }
     }
 
+    .schedule-doctor {
+        margin: 0px 100px;
+        display: flex;
+        margin-bottom: 20px;
+        min-height: 200px;
+
+        .content-left {
+            width: 50%;
+        }
+        .content-right {
+            width: 50%;
+        }
+    }
+
     .detail-info-doctor {
         margin: 0px 10px;
         padding: 10px 100px;

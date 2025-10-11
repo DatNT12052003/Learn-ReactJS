@@ -64,5 +64,13 @@
         "choose-doctor": "Choose doctor",
         "choose-date": "Choose date",
         "save-schedule": "Save Info"
+    },
+    "patient": {
+        "detail-doctor": {
+            "schedule": "Schedule",
+            "no-schedule": "The doctor is not available on this day. Please choose another day!",
+            "choose": "Choose",
+            "book-free": "and book (free) !"
+        }
     }
 }

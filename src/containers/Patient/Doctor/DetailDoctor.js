@@ -5,17 +5,23 @@ import Home from "../../../routes/Home";
 import { LANGUAGES } from "../../../utils";
 import "./DetailDoctor.scss";
 import { getDetailInfoDoctor } from "../../../services/userService";
+import DoctorSchedule from "./DoctorSchedule";
 
 class DetailDoctor extends Component {
     constructor(props) {
         super(props);
         this.state = {
             detailDoctor: {},
+            currentDoctorId: -1,
         };
     }
 
     async componentDidMount() {
         if (this.props.match && this.props.match.params && this.props.match.params.id) {
+            let id = this.props.match.params.id;
+            this.setState({
+                currentDoctorId: id,
+            });
             let res = await getDetailInfoDoctor(this.props.match.params.id);
             if (res && res.errCode === 0) {
                 this.setState({
@@ -61,7 +67,12 @@ class DetailDoctor extends Component {
                             </div>
                         </div>
                     </div>
-                    <div className="schedule-doctor"></div>
+                    <div className="schedule-doctor">
+                        <div className="content-left">
+                            <DoctorSchedule doctorIdFromParent={this.state.currentDoctorId} />
+                        </div>
+                        <div className="content-right"></div>
+                    </div>
                     <div className="detail-info-doctor">
                         {detailDoctor && detailDoctor.Markdown && detailDoctor.Markdown.contentHTML && (
                             <div dangerouslySetInnerHTML={{ __html: detailDoctor.Markdown.contentHTML }}></div>

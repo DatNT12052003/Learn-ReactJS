@@ -1,0 +1,81 @@
+.doctor-schedule-container {
+    border-right: 1px solid #ccc;
+    height: 100%;
+    .all-schedule {
+        select {
+            border-bottom: 1px solid #6a6a6a !important;
+            border: none;
+            outline: none;
+            cursor: pointer;
+            padding: 7px 0px;
+            color: #0c68b4;
+            font-weight: bold;
+            background-color: #f1f1f1;
+            border-radius: 5px;
+        }
+    }
+
+    .all-available-time {
+        .text-calendar {
+            color: #333;
+            margin: 10px 2px;
+            span {
+                margin-right: 5px;
+                padding: 0px 10px;
+                text-transform: uppercase;
+            }
+        }
+
+        .time-content {
+            .time-content-button {
+                display: flex;
+                gap: 12px;
+                flex-wrap: wrap;
+
+                button {
+                    padding: 5px 10px;
+                    border: none;
+                    outline: none;
+                    background-color: #fff04b;
+                    min-width: 155px;
+                    min-height: 35px;
+                    border-radius: 3px;
+                    font-weight: 600;
+
+                    &:hover {
+                        background-color: #45c3d2;
+                        color: white;
+                    }
+                }
+            }
+
+            .book-free {
+                margin-top: 20px;
+                text-align: center;
+                span {
+                    animation: blinkColor 1s infinite;
+                    font-weight: bold;
+                    cursor: pointer;
+                    &:hover {
+                        animation-play-state: paused;
+                    }
+                    @keyframes blinkColor {
+                        0%,
+                        100% {
+                            color: #ff3b3b;
+                        }
+                        50% {
+                            color: #ffbb00;
+                        }
+                    }
+                }
+            }
+
+            .no-schedule {
+                font-style: italic;
+                font-size: 15px;
+                color: #e17f38;
+            }
+        }
+    }
+}

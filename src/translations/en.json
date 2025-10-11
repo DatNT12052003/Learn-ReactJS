@@ -72,5 +72,20 @@
             "choose": "Choose",
             "book-free": "and book (free) !"
         }
+    },
+    "admin": {
+        "manage-doctor": {
+            "title": "Create additional doctor information",
+            "choose-doctor": "Choose doctor",
+            "introduction": "Introduction",
+            "save-info": "Save Info",
+            "create-new-info": "Create new info",
+            "choose-price": "Price",
+            "choose-payment": "Payment",
+            "choose-province": "Province",
+            "name-clinic": "Clinic's name",
+            "address-clinic": "Clinic's address",
+            "note": "Note"
+        }
     }
 }

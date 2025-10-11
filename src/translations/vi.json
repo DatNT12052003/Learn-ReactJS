@@ -72,5 +72,20 @@
             "choose": "Chọn",
             "book-free": "và đặt (miễn phí) !"
         }
+    },
+    "admin": {
+        "manage-doctor": {
+            "title": "Tạo thêm thông tin bác sĩ",
+            "choose-doctor": "Chọn Bác Sĩ",
+            "introduction": "Thông tin giới thiệu",
+            "save-info": "Lưu thông tin",
+            "create-new-info": "Tạo mới thông tin",
+            "choose-price": "Giá khám bênh",
+            "choose-payment": "Phương thức thanh toán",
+            "choose-province": "Tỉnh",
+            "name-clinic": "Tên phòng khám",
+            "address-clinic": "Địa chỉ phòng khám",
+            "note": "Ghi chú"
+        }
     }
 }

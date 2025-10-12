@@ -88,19 +88,58 @@ class TableManageUser extends Component {
 
     handleChangeSelect = async (selectedDoctor) => {
         this.setState({ selectedDoctor });
+        let { listPrice, listPayment, listProvince } = this.state;
         let res = await getDetailInfoDoctor(selectedDoctor.value);
         if (res && res.errCode === 0 && res.data && res.data.Markdown) {
             let markdown = res.data.Markdown;
+            let addressClinic = "",
+                nameClinic = "",
+                note = "",
+                priceId = "",
+                paymentId = "",
+                provinceId = "",
+                selectedPrice = "",
+                selectedPayment = "",
+                selectedProvince = "";
+
+            if (res.data.Doctor_Info) {
+                addressClinic = res.data.Doctor_Info.addressClinic;
+                nameClinic = res.data.Doctor_Info.nameClinic;
+                note = res.data.Doctor_Info.note;
+                paymentId = res.data.Doctor_Info.paymentId;
+                priceId = res.data.Doctor_Info.priceId;
+                provinceId = res.data.Doctor_Info.provinceId;
+
+                selectedPrice = listPrice.find((item) => {
+                    return item && item.value === priceId;
+                });
+                selectedPayment = listPayment.find((item) => {
+                    return item && item.value === paymentId;
+                });
+                selectedProvince = listProvince.find((item) => {
+                    return item && item.value === provinceId;
+                });
+            }
+
             this.setState({
                 contentMarkdown: markdown.contentMarkdown,
                 description: markdown.description,
                 hasOldData: true,
+                nameClinic: nameClinic,
+                addressClinic: addressClinic,
+                note: note,
+                selectedPrice: selectedPrice,
+                selectedPayment: selectedPayment,
+                selectedProvince: selectedProvince,
             });
         } else {
             this.setState({
                 contentMarkdown: "",
                 description: "",
                 hasOldData: false,
+                nameClinic: "",
+                addressClinic: "",
+                note: "",
             });
         }
     };
@@ -182,7 +221,7 @@ class TableManageUser extends Component {
     render() {
         let { hasOldData } = this.state;
         let testArr = this.state.listDoctors;
-        console.log("check == ", this.state);
+        console.log("kanasura check == ", this.state);
         return (
             <div className="manage-doctor-container">
                 <div className="manage-doctor-title">

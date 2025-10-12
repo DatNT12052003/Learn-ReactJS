@@ -1,0 +1,78 @@
+.doctor-extra-info-container {
+    padding-left: 15px;
+    .content-up {
+        margin-bottom: 10px;
+        .text-address {
+            text-transform: uppercase;
+            color: #333;
+        }
+        .name-clinic {
+            font-weight: bold;
+            padding: 5px 0px;
+        }
+        .detail-address {
+            font-weight: bold;
+        }
+    }
+    .content-down {
+        .title-detail {
+            .currency {
+                margin: 0px 3px;
+            }
+            .see-detail {
+                margin: 0px 3px;
+                animation: blinkColor 0.5s infinite;
+                font-weight: bold;
+                cursor: pointer;
+                &:hover {
+                    animation-play-state: paused;
+                }
+                @keyframes blinkColor {
+                    0%,
+                    100% {
+                        color: #ff3b3b;
+                    }
+                    50% {
+                        color: #ff7700;
+                    }
+                }
+            }
+        }
+        .detail-info {
+            border: 1px solid #ddd;
+            padding: 5px;
+            margin-top: 5px;
+            .left {
+            }
+            .right {
+                float: right;
+            }
+            .note {
+            }
+        }
+        .payment {
+            border: 1px solid #ddd;
+            padding: 5px;
+            margin-bottom: 5px;
+            background-color: #eeeeee;
+        }
+        .hide-btn {
+            padding: 6px;
+            animation: blinkColor 0.5s infinite;
+            font-weight: bold;
+            cursor: pointer;
+            &:hover {
+                animation-play-state: paused;
+            }
+            @keyframes blinkColor {
+                0%,
+                100% {
+                    color: #ff3b3b;
+                }
+                50% {
+                    color: #ff7700;
+                }
+            }
+        }
+    }
+}

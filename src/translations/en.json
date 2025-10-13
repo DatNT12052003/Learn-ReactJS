@@ -78,6 +78,20 @@
             "detail": "Show detail info",
             "payment": "Patients can pay by",
             "hide-price": "Hide price list"
+        },
+        "booking-modal": {
+            "title": "Medical appointment information",
+            "fullName": "Full Name",
+            "phoneNumber": "Phone Number",
+            "email": "Email",
+            "address": "Address",
+            "reason": "Reason for medical examination",
+            "birthday": "Date of birth",
+            "gender": "Gender",
+            "confirm": "Confirm",
+            "cancel": "Cancel",
+            "booking-free": "Booking Free",
+            "price": "Examination fee"
         }
     },
     "admin": {
